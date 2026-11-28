@@ -698,3 +698,10 @@ body.lightbox-open{
         animation: none;
     }
 }
+
+
+.ws-status{
+    margin: 14px 0 0;
+    font-size: .88rem;
+    color: var(--text-dim);
+}

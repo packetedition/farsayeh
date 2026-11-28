@@ -344,3 +344,52 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") wrCloseLightbox();
 });
 
+
+
+// ***** Wind Speed *********** //
+const WS_FIELDS = [
+  ["ws-initial-height", "ارتفاع اولیه"],
+  ["ws-initial-speed", "سرعت باد اولیه"],
+  ["ws-height-step", "فاصلهٔ بین ارتفاعات"],
+  ["ws-height-start", "ارتفاع شروع"],
+  ["ws-height-end", "ارتفاع پایان"],
+];
+
+document.getElementById("ws-calc-btn").onclick = async() => {
+  // data:
+  const values = WS_FIELDS.map(([id]) => document.getElementById(id).value);
+
+  const bad = [];
+  WS_FIELDS.forEach(([id, label], i) => {
+    const raw = values[i].trim();
+    const ok = raw !== "" && Number.isFinite(Number(raw)) && Number(raw) >= 0;
+    const input = document.getElementById(id);
+    input.style.borderColor = ok ? "" : "#e5484d";
+    input.setAttribute("aria-invalid", String(!ok));
+    if (!ok) bad.push(label);
+  });
+
+  if (bad.length > 0) {
+    document.getElementById('ws-status').textContent =
+      "خطا: این فیلدها خالی یا نامعتبرند: " + bad.join("، ");
+    return;
+  }
+
+  const [initial_height, initial_speed, gap, start_height, end_height] = values;
+  try {
+    await py('wind_speed', initial_height, initial_speed, gap, start_height, end_height)
+  } catch {
+    console.log('Error in running wind_speed Function')
+  }
+
+}
+
+// Charts and Z0 arrive from Python through show(); reveal the windspeed panel then.
+on("show", (changes) => {
+  if (changes.z0 !== undefined) {
+    document.getElementById("ws-z0").hidden = false;
+  }
+  if (changes.windspeed_image_1 !== undefined) {
+    document.getElementById("tab-windspeed").click();
+  }
+});

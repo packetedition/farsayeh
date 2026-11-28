@@ -5,16 +5,31 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def wind_speed(elevation, speed, gap, start_range, end_range):
+from bridge import expose, image, show # bridge API
 
+@expose
+def wind_speed(elevation, speed, gap, start_range, end_range):
+    elevation = int(elevation)
+    speed = int(speed)
+    gap = int(gap)
+    start_range = int(start_range)
+    end_range = int(end_range)
+    # Loadind text show
+    show(wc_status="در حال محاسبه... ")
+    speeds_dir = os.path.abspath("assets/speeds")
     elevates = list(range(start_range, end_range + 1, gap))
 
     if elevates[-1] != end_range:
         elevates.append(end_range)
 
     speeds = [calculate_wind_speed(speed, elevation, e) for e in elevates]
+    show(wc_status="رسم نمودار ۱ از ۲...")
     draw_chart(
         speed, elevation, elevates, speeds, "first.png", gap, start_range, end_range
+    )
+    show(
+        wc_status="رسم نمودار ۲ از ۲...",
+        windspeed_image_1=image(os.path.join(speeds_dir, "first.png")),
     )
     elevates = list(map(math.log10, elevates))
     speeds = list(map(math.log10, speeds))
@@ -35,6 +50,11 @@ def wind_speed(elevation, speed, gap, start_range, end_range):
         math.log10(end_range),
         show_initial_point=False,
         y_intercept=y_intercept,
+    )
+    show(
+        wc_status="محاسبه انجام شد.",
+        z0=f"{y_intercept:.3f}",
+        windspeed_image_2=image(os.path.join(speeds_dir, "second.png")),
     )
 
 
