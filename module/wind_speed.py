@@ -5,32 +5,40 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def main(elevation, speed, gap, start_range, end_range):
+def wind_speed(elevation, speed, gap, start_range, end_range):
 
     elevates = list(range(start_range, end_range + 1, gap))
 
     if elevates[-1] != end_range:
         elevates.append(end_range)
 
-    speeds = [calc(speed, elevation, e) for e in elevates]
-    nemoodar(
+    speeds = [calculate_wind_speed(speed, elevation, e) for e in elevates]
+    draw_chart(
         speed, elevation, elevates, speeds, "first.png", gap, start_range, end_range
     )
     elevates = list(map(math.log10, elevates))
     speeds = list(map(math.log10, speeds))
-    nemoodar(
+
+    # ادامه‌ی خط تا x=0 (یعنی ارتفاع 1 متر) و ذخیره‌ی محل برخورد با محور Y
+    y_intercept = math.log10(calculate_wind_speed(speed, elevation, 1))
+    elevates.insert(0, 0)
+    speeds.insert(0, y_intercept)
+
+    draw_chart(
         math.log10(speed),
         math.log10(elevation),
         elevates,
         speeds,
         "second.png",
-        gap,
-        start_range,
-        end_range,
+        0.5,
+        0,
+        math.log10(end_range),
+        show_initial_point=False,
+        y_intercept=y_intercept,
     )
 
 
-def nemoodar(
+def draw_chart(
     initial_speed,
     initial_elevation,
     elevates,
@@ -39,6 +47,8 @@ def nemoodar(
     gap,
     start_range,
     end_range,
+    show_initial_point=True,
+    y_intercept=None,
 ):
 
     save_dir = os.path.abspath("assets/speeds")
@@ -67,37 +77,60 @@ def nemoodar(
             fontsize=8,
         )
 
-    # نمایش نقطه دلخواه
-    plt.scatter(
-        initial_elevation,
-        initial_speed,
-        color="red",
-        s=100,
-        marker="o",
-        label="نقطه‌ی اولیه",
-        zorder=10,
-    )
+    if show_initial_point:
+        # نمایش نقطه دلخواه
+        plt.scatter(
+            initial_elevation,
+            initial_speed,
+            color="red",
+            s=100,
+            marker="o",
+            label="نقطه‌ی اولیه",
+            zorder=10,
+        )
 
-    # نمایش مقدار Y نقطه دلخواه
-    plt.annotate(
-        f"{initial_speed}",
-        (initial_elevation, initial_speed),
-        xytext=(0, 10),
-        textcoords="offset points",
-        ha="center",
-        color="red",
-        fontsize=9,
-    )
+        # نمایش مقدار Y نقطه دلخواه
+        plt.annotate(
+            f"{initial_speed}",
+            (initial_elevation, initial_speed),
+            xytext=(0, 10),
+            textcoords="offset points",
+            ha="center",
+            color="red",
+            fontsize=9,
+        )
+
+    if y_intercept is not None:
+        # نمایش محور Y در x=0 و نقطه‌ی برخورد خط با آن
+        plt.axvline(0, color="black", linewidth=1)
+        plt.scatter(
+            0,
+            y_intercept,
+            color="green",
+            s=100,
+            marker="o",
+            label="تقاطع با محور Y",
+            zorder=10,
+        )
+        plt.annotate(
+            f"y={y_intercept:.3f}",
+            (0, y_intercept),
+            xytext=(15, -25),
+            textcoords="offset points",
+            color="green",
+            fontsize=9,
+            arrowprops=dict(arrowstyle="->", color="green"),
+        )
 
     # تنظیم محور X
     plt.xlim(start_range - gap * 0.3, end_range + gap * 0.3)
 
-    ticks = list(plt.xticks()[0])
+    ticks = [t for t in plt.xticks()[0] if start_range <= t <= end_range]
     ticks.extend([start_range, end_range])
     plt.xticks(sorted(set(ticks)))  # pyright: ignore[reportArgumentType]
 
     # تنظیم خودکار محور Y با توجه به تمام نقاط
-    all_y = np.append(y, initial_speed)
+    all_y = np.append(y, initial_speed) if show_initial_point else y
     y_min = np.min(all_y)
     y_max = np.max(all_y)
 
@@ -124,9 +157,9 @@ def nemoodar(
     plt.savefig(save_path, dpi=300, bbox_inches="tight")
 
 
-def calc(initial_speed, initial_elevation, second_elevation) -> int:
+def calculate_wind_speed(initial_speed, initial_elevation, second_elevation) -> float:
     return initial_speed / ((initial_elevation / second_elevation) ** 0.14)
 
 
 if __name__ == "__main__":
-    main(10, 5, 10, 10, 100)
+    wind_speed(10, 5, 10, 10, 100)
