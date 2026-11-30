@@ -1,8 +1,17 @@
-
 name: Build Windows EXE
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -25,10 +34,29 @@ jobs:
 
       - name: Build
         run: |
-          pyinstaller --clean --onedir "--add-data=web;web" main.py
+          pyinstaller --clean --noconfirm --onedir --collect-submodules module "--add-data=web;web" main.py
 
-      - name: Upload EXE
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path dist/main -DestinationPath pybridge-windows.zip
+
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: Windows-Build
-          path: dist/
+          path: pybridge-windows.zip
+
+      - name: Resolve release tag
+        id: tag
+        shell: bash
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: echo "tag=${INPUT_TAG:-${GITHUB_REF_NAME}}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: ${{ steps.tag.outputs.tag }}
+          files: pybridge-windows.zip
+          generate_release_notes: true
