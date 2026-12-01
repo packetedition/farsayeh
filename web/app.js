@@ -384,10 +384,10 @@ document.getElementById("ws-calc-btn").onclick = async() => {
 
 }
 
-// Charts and Z0 arrive from Python through show(); reveal the windspeed panel then.
+// Charts and results arrive from Python through show(); reveal the results then.
 on("show", (changes) => {
-  if (changes.z0 !== undefined) {
-    document.getElementById("ws-z0").hidden = false;
+  if (changes.c1_eq !== undefined) {
+    document.getElementById("ws-results").hidden = false;
   }
   if (changes.windspeed_image_1 !== undefined) {
     document.getElementById("tab-windspeed").click();

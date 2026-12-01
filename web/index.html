@@ -212,7 +212,40 @@
                             <!-- Placeholder: the calculation handler will be wired up here -->
                             <button type="button" class="calc-btn" id="ws-calc-btn">محاسبه</button>
                             <p class="ws-status" id="ws-status" data-bind="wc_status">اطلاعات را وارد کرده سپس دکمه محاسبه را بزنید.</p>
-                            <p class="ws-status" id="ws-z0" hidden>Z0: <b data-bind="z0">—</b></p>
+
+                            <div class="stats ws-results" id="ws-results" hidden>
+                                <section class="ws-result">
+                                    <h3>نمودار ۱</h3>
+                                    <div class="stat-row">
+                                        <span class="stat-label">معادلهٔ خط</span>
+                                        <span class="stat-value ws-eq" dir="ltr" data-bind="c1_eq">—</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">R²</span>
+                                        <span class="stat-value ws-eq" dir="ltr" data-bind="c1_r2">—</span>
+                                    </div>
+                                </section>
+
+                                <section class="ws-result">
+                                    <h3>نمودار ۲</h3>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Ln(z0)</span>
+                                        <span class="stat-value ws-eq" dir="ltr" data-bind="c2_lnz0">—</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">معادلهٔ خط (<span class="ws-eq" dir="ltr">y = ln z</span>)</span>
+                                        <span class="stat-value ws-eq" dir="ltr" data-bind="c2_eq">—</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">R²</span>
+                                        <span class="stat-value ws-eq" dir="ltr" data-bind="c2_r2">—</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">z₀</span>
+                                        <span class="stat-value ws-eq" dir="ltr">z₀ = e<sup data-bind="c2_lnz0_exp"></sup> = <b data-bind="c2_z0">—</b> m</span>
+                                    </div>
+                                </section>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -705,3 +705,23 @@ body.lightbox-open{
     font-size: .88rem;
     color: var(--text-dim);
 }
+
+/* Equations and formulas stay left-to-right inside the RTL page. */
+.ws-eq {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+/* .stat-value sets unicode-bidi: plaintext, so match its specificity. */
+.chart-panel .stat-value.ws-eq {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+.ws-result + .ws-result {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
