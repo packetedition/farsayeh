@@ -1,0 +1,26 @@
+{
+  "W": 45.5,
+  "S": 30.5,
+  "E": 61.5,
+  "N": 36.0,
+  "RES": 0.05,
+  "NX": 320,
+  "NY": 110,
+  "YEAR": 2019,
+  "n_rows": 35199,
+  "features": [
+    "bdod",
+    "cec",
+    "cfvo",
+    "clay",
+    "nitrogen",
+    "ocs",
+    "sand",
+    "silt",
+    "soc"
+  ],
+  "target_class": "y_class",
+  "target_value": "annual_t_km2",
+  "feature_units": "raw SoilGrids mapped units (not converted)",
+  "created": "2026-12-05T08:33:34"
+}
