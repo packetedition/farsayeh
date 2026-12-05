@@ -6,25 +6,25 @@
 ```
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python main.py
+pip install -r src/requirements.txt
+python src/main.py
 ```
 مرورگر خودش باز می‌شود (آدرس: http://127.0.0.1:8765). برای خروج در ترمینال Ctrl+C.
-بعد از تغییر در فایل‌های `web/` فقط صفحه را رفرش کن. بعد از تغییر در `main.py` یا `module/` دوباره اجرا کن.
+بعد از تغییر در فایل‌های `src/web/` فقط صفحه را رفرش کن. بعد از تغییر در `src/main.py` یا `src/module/` دوباره اجرا کن.
 
 ## ساختار
 ```
-main.py          <- فقط import ماژول‌ها و run()
-module/          <- منطق پایتون (rose.py، cities.py، demo.py)
-web/index.html   <- صفحه (کم و ساده)
-web/app.js       <- کد JS تو
-web/style.css    <- ظاهر
-web/bridge.js    <- ماژول ارتباط سمت وب (لازم نیست دست بزنی)
-bridge/          <- ماژول ارتباط سمت پایتون (لازم نیست دست بزنی)
-assets/          <- عکس‌هایی که پایتون می‌فرستد
-tests/           <- تست‌های پایتون (بدون مرورگر)
-requirements.txt <- کتابخانه‌های لازم
-cache/           <- کش خودکار پاسخ Open-Meteo
+src/main.py          <- فقط import ماژول‌ها و run()
+src/module/          <- منطق پایتون (rose.py، cities.py، demo.py)
+src/web/index.html   <- صفحه (کم و ساده)
+src/web/app.js       <- کد JS تو
+src/web/style.css    <- ظاهر
+src/web/bridge.js    <- ماژول ارتباط سمت وب (لازم نیست دست بزنی)
+src/bridge/          <- ماژول ارتباط سمت پایتون (لازم نیست دست بزنی)
+src/assets/          <- عکس‌هایی که پایتون می‌فرستد
+src/requirements.txt <- کتابخانه‌های لازم
+src/cache/           <- کش خودکار پاسخ Open-Meteo
+tests/               <- تست‌های پایتون (بدون مرورگر)
 ```
 
 ## چطور کار می‌کند؟
@@ -34,7 +34,7 @@ cache/           <- کش خودکار پاسخ Open-Meteo
 2. **پایتون ← وب**: پایتون با `show(...)` مقدار می‌فرستد و صفحه **فقط همان مقدارها** را عوض می‌کند.
 
 ## ۱) صدا زدن پایتون از JS
-پایتون (`main.py`):
+پایتون (`src/main.py`):
 ```python
 @expose
 def sum_numbers(numbers):
@@ -59,7 +59,7 @@ const total = await py("sum_numbers", [1, 2, 3]);
 در پایتون:
 ```python
 show(title="سلام")                       # فقط عنوان عوض می‌شود
-show(logo=image("assets/logo.png"))      # فقط عکس عوض می‌شود
+show(logo=image("assets/logo.png"))      # فقط عکس عوض می‌شود (نسبت به src/)
 show(result=5, status="تمام شد")         # این دو تا عوض می‌شوند
 ```
 قواعد:
@@ -96,7 +96,7 @@ on("progress", (p) => console.log(p));
 ## نکته‌ها
 - پایتون و مرورگر فقط روی `127.0.0.1` حرف می‌زنند؛ از بیرون سیستم قابل‌دسترسی نیست.
 - پورت ۸۷۶۵ اگر پر باشد، خودکار پورت بعدی انتخاب می‌شود.
-- ارسال عکس‌های خیلی بزرگ (ده‌ها مگابایت) کند می‌شود؛ برای آن‌ها بهتر است عکس را در پوشهٔ `web/` بگذاری و در `show` فقط مسیرش را بدهی (مثلاً `show(logo="photo.jpg")`).
+- ارسال عکس‌های خیلی بزرگ (ده‌ها مگابایت) کند می‌شود؛ برای آن‌ها بهتر است عکس را در پوشهٔ `src/web/` بگذاری و در `show` فقط مسیرش را بدهی (مثلاً `show(logo="photo.jpg")`).
 
 ## تب گلباد
 
@@ -107,14 +107,14 @@ on("progress", (p) => console.log(p));
   به آخرین روز کامل آرشیو ختم می‌شود.
 - برای مختصات دلخواه، بخش «ورود دستی مختصات» را باز کن. نام اختیاری است.
 - ارقام فارسی/عربی و جداکنندهٔ اعشار عربی (`٫`) در عرض و طول جغرافیایی پذیرفته می‌شود.
-- نتیجه در `assets/windrose/` ذخیره می‌شود: شهرهای آماده با نام
+- نتیجه در `src/assets/windrose/` ذخیره می‌شود: شهرهای آماده با نام
   `<city_id>_<start>_<end>.png` و ورود دستی همیشه در `custom.png`.
-- پاسخ خام API برای بازه‌های قدیمی در `cache/` کش می‌شود. این پوشه خودکار ساخته می‌شود.
+- پاسخ خام API برای بازه‌های قدیمی در `src/cache/` کش می‌شود. این پوشه خودکار ساخته می‌شود.
 - اگر پوشش داده کمتر از ۹۰٪ باشد، هشدار فارسی نمایش داده می‌شود.
 
 ### توابع پایتون
 
-همهٔ منطق در `module/` است؛ `main.py` فقط ماژول را import می‌کند تا توابع `@expose`
+همهٔ منطق در `src/module/` است؛ `src/main.py` فقط ماژول را import می‌کند تا توابع `@expose`
 ثبت شوند و بعد `run()` را صدا می‌زند.
 
 | تابع | کار |
@@ -129,7 +129,7 @@ on("progress", (p) => console.log(p));
 
 ### افزودن شهر
 
-در `module/cities.py` یک ردیف به `CITIES` اضافه کن:
+در `src/module/cities.py` یک ردیف به `CITIES` اضافه کن:
 
 ```python
 {"id": "kish", "name_fa": "کیش", "name_en": "Kish", "lat": 26.5578, "lon": 53.9805},
@@ -140,7 +140,7 @@ on("progress", (p) => console.log(p));
 ### تست
 
 ```
-.venv/bin/python tests/test_rose.py
+PYTHONPATH=src .venv/bin/python tests/test_rose.py
 ```
 
 تست‌ها بدون مرورگر و بدون شبکه اجرا می‌شوند: جهت‌ها، کلاس‌های سرعت، آرام، پوشش داده،

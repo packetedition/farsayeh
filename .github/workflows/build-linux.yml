@@ -27,17 +27,19 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
+        working-directory: src
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pyinstaller
 
       - name: Build
+        working-directory: src
         run: |
           pyinstaller --clean --noconfirm --onedir --collect-submodules module "--add-data=web:web" main.py
 
       - name: Package
-        run: zip -r pybridge-linux.zip dist/main
+        run: zip -r pybridge-linux.zip src/dist/main
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

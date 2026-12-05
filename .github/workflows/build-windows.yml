@@ -27,18 +27,20 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
+        working-directory: src
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pyinstaller
 
       - name: Build
+        working-directory: src
         run: |
           pyinstaller --clean --noconfirm --onedir --collect-submodules module "--add-data=web;web" main.py
 
       - name: Package
         shell: pwsh
-        run: Compress-Archive -Path dist/main -DestinationPath pybridge-windows.zip
+        run: Compress-Archive -Path src/dist/main -DestinationPath pybridge-windows.zip
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
