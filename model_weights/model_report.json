@@ -1,0 +1,73 @@
+{
+  "best_params": {
+    "min_samples_leaf": 5,
+    "max_samples": null,
+    "max_features": 0.3,
+    "max_depth": 24,
+    "class_weight": "balanced_subsample"
+  },
+  "baseline": {
+    "accuracy": 0.37977272727272726,
+    "balanced_accuracy": 0.25,
+    "macro_f1": 0.13762147916323506,
+    "kappa_quadratic": 0.0,
+    "within_1_class": 0.5447727272727273,
+    "log_loss": 1.3377903444782575,
+    "brier": 0.7245900901780931,
+    "ece_top": 0.01575724224979219,
+    "mae_expected_class": 1.1069600444848076
+  },
+  "with_wind_raw": {
+    "accuracy": 0.7075,
+    "balanced_accuracy": 0.6668538330182081,
+    "macro_f1": 0.664169224005731,
+    "kappa_quadratic": 0.8753537411031723,
+    "within_1_class": 0.9772727272727273,
+    "log_loss": 0.6538658552879465,
+    "brier": 0.37108753698109126,
+    "ece_top": 0.024593184434476795,
+    "mae_expected_class": 0.37582559383098924
+  },
+  "with_wind_cal": {
+    "accuracy": 0.7071590909090909,
+    "balanced_accuracy": 0.6653737317815233,
+    "macro_f1": 0.663999793393685,
+    "kappa_quadratic": 0.8742193417531459,
+    "within_1_class": 0.9771590909090909,
+    "log_loss": 0.6586230160919432,
+    "brier": 0.36633342149762665,
+    "ece_top": 0.025354835817617532,
+    "mae_expected_class": 0.3687996789634882
+  },
+  "no_wind_cal": {
+    "accuracy": 0.54875,
+    "balanced_accuracy": 0.4955807091181093,
+    "macro_f1": 0.4843630471770277,
+    "kappa_quadratic": 0.6858681070209113,
+    "within_1_class": 0.8581818181818182,
+    "log_loss": 0.9857945752808692,
+    "brier": 0.5442411547626459,
+    "ece_top": 0.06694100956974174,
+    "mae_expected_class": 0.6234117927404156
+  },
+  "bootstrap_ci_bal_acc_kappa": [
+    [
+      0.5596060476182949,
+      0.760538713719895
+    ],
+    [
+      0.697681944644901,
+      0.9334335440136555
+    ]
+  ],
+  "n_train": 23624,
+  "n_test": 8800,
+  "test_blocks": [
+    0,
+    3,
+    13,
+    15,
+    21,
+    22
+  ]
+}
