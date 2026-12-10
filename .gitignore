@@ -7,3 +7,5 @@ build/
 .agents/
 .claude/
 skills-lock.json
+model_weights/model_bundle_with_wind.joblib
+src/settings.json

@@ -5,6 +5,7 @@
   <title>پروژه من</title>
   <link rel="stylesheet" href="normalize.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="erosion.css">
   <script src="jquery-4.1.0.min.js"></script>
 </head>
 <body id="app">
@@ -24,6 +25,10 @@
             <button class="tab" id="tab-windspeed" type="button"
                     role="tab" aria-selected="false" aria-controls="panel-windspeed">
                 نمودار سرعت
+            </button>
+            <button class="tab" id="tab-erosion" type="button"
+                    role="tab" aria-selected="false" aria-controls="panel-erosion">
+                خطر فرسایش بادی
             </button>
         </div>
 
@@ -250,6 +255,115 @@
                     </div>
                 </div>
             </section>
+
+            <section class="tab-panel" id="panel-erosion"
+                     role="tabpanel" aria-labelledby="tab-erosion" hidden>
+                <div class="container erosion-app">
+                    <div class="erosion-head">
+                        <h1>خطر فرسایش بادی</h1>
+                        <span class="erosion-badge" id="erosion-badge" data-state="not_loaded">لود نشده</span>
+                        <span class="erosion-load-time" id="erosion-load-time"></span>
+                    </div>
+
+                    <details class="erosion-modelbar" id="erosion-modelbar" open>
+                        <summary>
+                            <span>مدل و تنظیمات</span>
+                            <span class="erosion-modelbar-hint" id="erosion-modelbar-hint">برای شروع، مدل را لود کنید.</span>
+                        </summary>
+
+                        <div class="erosion-modelbar-body">
+                            <div class="erosion-model-info">
+                                <p>
+                                    فایل مدل را از
+                                    <a id="erosion-hf-repo" href="https://huggingface.co/Javadrobatjazi/wind_erosion_beta"
+                                       target="_blank" rel="noopener">مخزن Hugging Face</a>
+                                    دانلود کنید.
+                                    فقط فایل
+                                    <code id="erosion-file-name">model_bundle_with_wind.joblib</code>
+                                    <button type="button" class="erosion-copy" id="erosion-copy-name">کپی نام</button>
+                                    پذیرفته می‌شود.
+                                    <a id="erosion-hf-file" href="https://huggingface.co/Javadrobatjazi/wind_erosion_beta/blob/main/model_bundle_with_wind.joblib"
+                                       target="_blank" rel="noopener">صفحهٔ فایل و SHA-256</a>
+                                </p>
+                            </div>
+
+                            <div class="erosion-path-block">
+                                <label for="erosion-path">مسیر کامل فایل روی سیستم</label>
+                                <div class="erosion-path-controls">
+                                    <input type="text" id="erosion-path" dir="ltr" spellcheck="false"
+                                           autocomplete="off" placeholder="/path/to/model_bundle_with_wind.joblib">
+                                    <button type="button" id="erosion-browse">انتخاب فایل…</button>
+                                </div>
+                                <p class="erosion-path-feedback" id="erosion-path-feedback"></p>
+                                <div class="erosion-file-actions">
+                                    <button type="button" id="erosion-sha-btn">محاسبه SHA-256</button>
+                                    <span class="erosion-sha" id="erosion-sha-value" dir="ltr"></span>
+                                </div>
+                            </div>
+
+                            <div class="erosion-toolbar">
+                                <button type="button" id="erosion-load-btn" disabled>لود روی رم</button>
+                                <button type="button" id="erosion-unload-btn" disabled>حذف از رم</button>
+                                <button type="button" id="erosion-health-btn" disabled>بررسی مدل</button>
+                            </div>
+
+                            <div class="erosion-settings">
+                                <label for="erosion-variant">نوع مدل
+                                    <select id="erosion-variant"></select>
+                                </label>
+                                <label for="erosion-color-mode">حالت رنگ
+                                    <select id="erosion-color-mode"></select>
+                                </label>
+                                <label class="erosion-check">
+                                    <input type="checkbox" id="erosion-auto-load"> لود خودکار در شروع
+                                </label>
+                                <label class="erosion-check">
+                                    <input type="checkbox" id="erosion-strict-range"> بازهٔ سخت‌گیرانه (خارج از آموزش = خطا)
+                                </label>
+                            </div>
+
+                            <p class="erosion-status-line" id="erosion-status-line" role="status" aria-live="polite"></p>
+                            <div class="erosion-health" id="erosion-health" hidden></div>
+                            <p class="erosion-security">
+                                فایل با joblib (pickle) بارگذاری می‌شود؛ فقط فایلی را لود کنید که از مخزن خودتان دانلود شده باشد.
+                            </p>
+                        </div>
+                    </details>
+
+                    <div class="erosion-center">
+                        <p class="erosion-placeholder" id="erosion-placeholder">ورودی‌ها را پایین وارد کنید و پیش‌بینی را بزنید.</p>
+                        <div class="erosion-cell-host" id="erosion-cell-host" role="grid" aria-label="نتیجه پیش‌بینی"></div>
+                        <div class="erosion-legend" id="erosion-legend"></div>
+                    </div>
+
+                    <form class="erosion-composer" id="erosion-composer" novalidate>
+                        <div class="erosion-composer-top">
+                            <span class="erosion-composer-title">ورودی‌ها</span>
+                            <button type="button" class="erosion-mini-btn" id="erosion-units-help" hidden>راهنمای واحدها</button>
+                            <button type="button" class="erosion-mini-btn" id="erosion-general-help" hidden>نکات مهم</button>
+                            <button type="button" id="erosion-collapse-btn" aria-expanded="true">جمع کردن</button>
+                        </div>
+                        <div class="erosion-groups" id="erosion-groups"></div>
+                        <p class="erosion-input-feedback" id="erosion-input-feedback"></p>
+                        <div class="erosion-actions">
+                            <button type="submit" id="erosion-predict-btn" disabled>پیش‌بینی</button>
+                            <button type="button" id="erosion-sample-btn" disabled>پر کردن نمونه (داده آزمایشی، غیرواقعی)</button>
+                            <button type="button" id="erosion-clear-btn">پاک کردن</button>
+                        </div>
+                        <p class="erosion-predict-status" id="erosion-predict-status" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="erosion-scrim" id="erosion-scrim" hidden></div>
+                    <aside class="erosion-drawer" id="erosion-drawer" hidden aria-label="جزئیات نتیجه">
+                        <div class="erosion-drawer-head">
+                            <h2>جزئیات پیش‌بینی</h2>
+                            <button type="button" class="erosion-drawer-close" id="erosion-drawer-close"
+                                    aria-label="بستن جزئیات">✕</button>
+                        </div>
+                        <div class="erosion-drawer-body" id="erosion-drawer-body"></div>
+                    </aside>
+                </div>
+            </section>
         </div>
     </div>
 
@@ -263,6 +377,7 @@
     <footer></footer>
     <script src="bridge.js"></script>
     <script src="app.js"></script>
+    <script src="erosion.js"></script>
     <script src="anim.js"></script>
 
 
