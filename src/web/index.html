@@ -330,6 +330,15 @@
                         </div>
                     </details>
 
+                    <div class="erosion-subtabs" role="tablist" aria-label="حالت تب فرسایش بادی">
+                        <button type="button" class="erosion-subtab is-active" id="erosion-subtab-manual"
+                                role="tab" aria-selected="true" aria-controls="erosion-sub-manual">ورود دستی</button>
+                        <button type="button" class="erosion-subtab" id="erosion-subtab-analysis"
+                                role="tab" aria-selected="false" aria-controls="erosion-sub-analysis">تحلیل زمین</button>
+                    </div>
+
+                    <div class="erosion-subpanel" id="erosion-sub-manual"
+                         role="tabpanel" aria-labelledby="erosion-subtab-manual">
                     <div class="erosion-center">
                         <p class="erosion-placeholder" id="erosion-placeholder">ورودی‌ها را پایین وارد کنید و پیش‌بینی را بزنید.</p>
                         <div class="erosion-cell-host" id="erosion-cell-host" role="grid" aria-label="نتیجه پیش‌بینی"></div>
@@ -352,6 +361,112 @@
                         </div>
                         <p class="erosion-predict-status" id="erosion-predict-status" role="status" aria-live="polite"></p>
                     </form>
+                    </div>
+
+                    <div class="erosion-subpanel" id="erosion-sub-analysis"
+                         role="tabpanel" aria-labelledby="erosion-subtab-analysis" hidden>
+                        <details class="erosion-parcel-panel" id="erosion-parcel-panel" open>
+                            <summary>
+                                <span>زمین و پارامترهای تحلیل</span>
+                                <span class="erosion-modelbar-hint" id="erosion-parcel-hint">دو نقطه یا چندضلعی را وارد کنید.</span>
+                            </summary>
+                            <div class="erosion-parcel-body">
+                                <div class="erosion-parcel-grid">
+                                    <div class="erosion-field erosion-parcel-wide">
+                                        <div class="erosion-field-label">
+                                            <span>حالت زمین</span>
+                                            <span class="erosion-modes" role="group" aria-label="حالت ورود زمین">
+                                                <button type="button" id="erosion-mode-rect" class="is-active">دو نقطه (مستطیل)</button>
+                                                <button type="button" id="erosion-mode-poly">چندضلعی</button>
+                                            </span>
+                                        </div>
+                                        <label class="erosion-field-label" for="erosion-vertices">مختصات رأس‌ها، هر خط «عرض، طول»</label>
+                                        <textarea id="erosion-vertices" rows="5" dir="ltr" spellcheck="false"
+                                                  placeholder="33.30, 51.90&#10;33.42, 52.04"></textarea>
+                                        <p class="erosion-input-feedback" id="erosion-vertex-feedback" role="status" aria-live="polite"></p>
+                                        <div class="erosion-parcel-actions">
+                                            <button type="button" id="erosion-swap-btn" hidden>جابه‌جا کردن عرض و طول</button>
+                                            <button type="button" id="erosion-order-btn" hidden>مرتب‌سازی خودکار رأس‌ها</button>
+                                            <button type="button" id="erosion-undo-vertex">برگرداندن آخرین نقطه</button>
+                                            <button type="button" id="erosion-clear-vertices">پاک کردن</button>
+                                        </div>
+                                        <p class="erosion-parcel-info" id="erosion-parcel-info"></p>
+                                    </div>
+
+                                    <label class="erosion-field" for="erosion-size-select">اندازهٔ مربع
+                                        <select id="erosion-size-select"></select>
+                                    </label>
+                                    <label class="erosion-field" for="erosion-custom-size" id="erosion-custom-size-field" hidden>اندازهٔ دلخواه (متر)
+                                        <input type="text" id="erosion-custom-size" inputmode="decimal" dir="ltr" placeholder="500">
+                                    </label>
+                                    <label class="erosion-field" for="erosion-n-parts" id="erosion-n-parts-field" hidden>تعداد قطعه
+                                        <input type="text" id="erosion-n-parts" inputmode="decimal" dir="ltr" placeholder="12">
+                                    </label>
+                                    <label class="erosion-field" for="erosion-year">سال دادهٔ اقلیم
+                                        <select id="erosion-year"></select>
+                                    </label>
+                                    <label class="erosion-field" for="erosion-inclusion">قاعدهٔ شمول مربع
+                                        <select id="erosion-inclusion">
+                                            <option value="center">مرکز مربع داخل زمین</option>
+                                            <option value="coverage">پوشش حداقل ۵۰٪</option>
+                                        </select>
+                                    </label>
+                                    <p class="erosion-size-line" id="erosion-size-line"></p>
+                                    <p class="erosion-year-note" id="erosion-year-note"></p>
+                                </div>
+
+                                <div class="erosion-analysis-actions">
+                                    <button type="button" id="erosion-estimate-btn">تخمین</button>
+                                    <button type="button" id="erosion-start-btn" disabled>شروع تحلیل</button>
+                                    <button type="button" id="erosion-cancel-btn" hidden>لغو</button>
+                                </div>
+                                <div class="erosion-estimate" id="erosion-estimate" hidden></div>
+                                <details class="erosion-scale-box" id="erosion-scale-box" hidden>
+                                    <summary>نکته‌های مقیاس و محدودیت‌ها</summary>
+                                    <ul id="erosion-scale-notes"></ul>
+                                </details>
+                                <p class="erosion-predict-status" id="erosion-analysis-status" role="status" aria-live="polite"></p>
+                            </div>
+                        </details>
+
+                        <div class="erosion-progress" id="erosion-progress" hidden>
+                            <div class="erosion-stage-chips" id="erosion-stage-chips"></div>
+                            <div class="erosion-progress-track">
+                                <span class="erosion-progress-fill" id="erosion-progress-fill"></span>
+                            </div>
+                            <div class="erosion-progress-meta">
+                                <span id="erosion-progress-count">۰ از ۰ مربع رنگی شد</span>
+                                <span id="erosion-progress-time">۰ ثانیه</span>
+                                <span class="erosion-demo-badge" id="erosion-demo-badge" hidden>دادهٔ نمایشی</span>
+                            </div>
+                        </div>
+
+                        <div class="erosion-map-wrap">
+                            <div class="erosion-map" id="erosion-map" aria-label="نقشهٔ تحلیل زمین"></div>
+                            <div class="erosion-map-fallback" id="erosion-map-fallback" hidden>
+                                <svg id="erosion-map-svg" viewBox="0 0 1000 600"
+                                     preserveAspectRatio="xMidYMid meet" role="img"
+                                     aria-label="نمای سادهٔ زمین و مربع‌ها"></svg>
+                            </div>
+                            <div class="erosion-map-tools">
+                                <label class="erosion-check">
+                                    <input type="checkbox" id="erosion-basemap-toggle" checked> نقشهٔ زمینه
+                                </label>
+                                <span class="erosion-map-status" id="erosion-map-status">برای شروع، زمین را تعریف کنید.</span>
+                            </div>
+                            <div class="erosion-map-legend" id="erosion-map-legend"></div>
+                        </div>
+
+                        <section class="erosion-summary" id="erosion-summary" hidden>
+                            <h2>خلاصهٔ تحلیل</h2>
+                            <div id="erosion-summary-body"></div>
+                            <div class="erosion-summary-actions">
+                                <button type="button" id="erosion-export-csv">خروجی CSV</button>
+                                <button type="button" id="erosion-export-geojson">خروجی GeoJSON</button>
+                            </div>
+                            <p class="erosion-predict-status" id="erosion-export-status" role="status" aria-live="polite"></p>
+                        </section>
+                    </div>
 
                     <div class="erosion-scrim" id="erosion-scrim" hidden></div>
                     <aside class="erosion-drawer" id="erosion-drawer" hidden aria-label="جزئیات نتیجه">
@@ -378,6 +493,7 @@
     <script src="bridge.js"></script>
     <script src="app.js"></script>
     <script src="erosion.js"></script>
+    <script src="erosion_map.js"></script>
     <script src="anim.js"></script>
 
 

@@ -934,3 +934,534 @@
 @media (prefers-reduced-motion: reduce) {
     .erosion-popover { animation: none; }
 }
+
+/* ------------------------------------------------------- land analysis tab */
+.erosion-subtabs {
+    display: flex;
+    gap: 6px;
+    width: fit-content;
+    margin-bottom: 12px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(23, 23, 23, .55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.erosion-subtab {
+    border: 0;
+    border-radius: 9px;
+    padding: 8px 18px;
+    background: transparent;
+    color: var(--text-dim);
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.erosion-subtab:hover { background: #252525; color: #fff; }
+.erosion-subtab.is-active { background: #303030; color: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .22); }
+
+.erosion-subpanel[hidden] { display: none; }
+
+#panel-erosion[data-subtab="analysis"] { padding-bottom: 30px; }
+
+.erosion-parcel-panel {
+    margin-top: 2px;
+    border: 1px solid var(--line);
+    border-radius: var(--erosion-radius);
+    background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .022));
+    box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, .07);
+    overflow: hidden;
+}
+
+.erosion-parcel-panel > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.erosion-parcel-panel > summary::-webkit-details-marker { display: none; }
+
+.erosion-parcel-panel > summary::before {
+    content: "▾";
+    color: var(--text-dim);
+    font-size: .8rem;
+    transition: transform 180ms ease;
+}
+
+.erosion-parcel-panel:not([open]) > summary::before { transform: rotate(-90deg); }
+
+.erosion-parcel-body {
+    display: grid;
+    gap: 12px;
+    padding: 0 16px 16px;
+}
+
+.erosion-parcel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px 16px;
+    align-items: start;
+}
+
+.erosion-parcel-wide { grid-column: 1 / -1; }
+
+.erosion-modes {
+    display: inline-flex;
+    gap: 4px;
+    margin-inline-start: auto;
+    padding: 3px;
+    border: 1px solid var(--line-soft);
+    border-radius: 9px;
+    background: rgba(0, 0, 0, .22);
+}
+
+.erosion-modes button {
+    padding: 5px 11px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: .74rem;
+}
+
+.erosion-modes button.is-active { background: #303030; color: #fff; }
+
+.erosion-field textarea,
+.erosion-field input[type="text"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, .28);
+    color: var(--text);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35);
+    font: inherit;
+}
+
+.erosion-field textarea {
+    min-height: 118px;
+    resize: vertical;
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, "Cascadia Code", monospace;
+    font-size: .8rem;
+    line-height: 1.7;
+}
+
+.erosion-field textarea:focus,
+.erosion-field input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.erosion-field select { width: 100%; }
+
+.erosion-parcel-actions,
+.erosion-analysis-actions,
+.erosion-summary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.erosion-parcel-actions button { padding: 6px 11px; border-radius: 8px; font-size: .74rem; }
+.erosion-parcel-actions button[hidden] { display: none; }
+
+.erosion-parcel-info {
+    margin: 6px 0 0;
+    color: var(--text-dim);
+    font-size: .8rem;
+}
+
+.erosion-size-line,
+.erosion-year-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: .78rem;
+    line-height: 1.8;
+    color: var(--text-dim);
+}
+
+.erosion-size-line[data-kind="warn"],
+.erosion-year-note[data-kind="warn"] { color: var(--erosion-warn); }
+.erosion-size-line[data-kind="error"] { color: var(--erosion-error); }
+.erosion-year-note[data-kind="ok"] { color: var(--text-dim); }
+
+.erosion-estimate {
+    display: grid;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .18);
+}
+
+.erosion-estimate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 4px 16px;
+}
+
+.erosion-estimate-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: .78rem;
+}
+
+.erosion-estimate-row span:first-child { color: var(--text-dim); }
+.erosion-estimate-row span:last-child { unicode-bidi: plaintext; }
+
+.erosion-map-warnings .erosion-warnings { margin: 0; padding-inline-start: 18px; }
+
+.erosion-demo-note {
+    margin: 0;
+    color: var(--erosion-warn);
+    font-size: .76rem;
+}
+
+.erosion-scale-box {
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, .16);
+    font-size: .78rem;
+}
+
+.erosion-scale-box > summary {
+    padding: 7px 11px;
+    color: var(--text-dim);
+    cursor: pointer;
+}
+
+.erosion-scale-box ul {
+    margin: 0;
+    padding: 0 32px 9px 12px;
+    line-height: 1.9;
+    color: var(--text-dim);
+}
+
+.erosion-scale-box li[data-level="warn"] { color: var(--erosion-warn); }
+
+/* ------------------------------------------------------------- progress */
+.erosion-progress {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .18);
+}
+
+.erosion-stage-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.erosion-stage-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    color: var(--text-dim);
+    font-size: .72rem;
+    transition: border-color 180ms ease, color 180ms ease;
+}
+
+.erosion-stage-name { color: var(--text); }
+.erosion-stage-chip[data-state="active"] { border-color: var(--accent-line); color: var(--accent); }
+.erosion-stage-chip[data-state="done"] { border-color: rgba(111, 224, 168, .35); color: var(--erosion-ok); }
+.erosion-stage-chip[data-state="error"] { border-color: rgba(255, 138, 128, .45); color: var(--erosion-error); }
+
+.erosion-progress-track {
+    position: relative;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45);
+}
+
+.erosion-progress-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent), #6fe0a8);
+    transition: width 220ms ease;
+}
+
+.erosion-progress.is-indeterminate .erosion-progress-fill {
+    width: 22%;
+    transition: none;
+    animation: erosion-map-indeterminate 1.15s ease-in-out infinite;
+}
+
+@keyframes erosion-map-indeterminate {
+    from { transform: translateX(-110%); }
+    to   { transform: translateX(480%); }
+}
+
+.erosion-progress-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--text-dim);
+    font-size: .76rem;
+}
+
+.erosion-progress-meta #erosion-cancel-btn { margin-inline-start: auto; padding: 4px 12px; font-size: .74rem; }
+
+.erosion-demo-badge {
+    padding: 2px 9px;
+    border: 1px solid rgba(240, 195, 109, .45);
+    border-radius: 999px;
+    color: var(--erosion-warn);
+    font-size: .72rem;
+}
+.erosion-demo-badge[hidden] { display: none; }
+
+/* ------------------------------------------------------------------ map */
+.erosion-map-wrap {
+    position: relative;
+    height: min(62vh, 640px);
+    min-height: 420px;
+    margin-top: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--erosion-radius);
+    background: #24282c;
+    box-shadow: var(--card-shadow);
+}
+
+.erosion-map,
+.erosion-map-fallback {
+    position: absolute;
+    inset: 0;
+}
+
+.erosion-map[hidden],
+.erosion-map-fallback[hidden] { display: none; }
+
+.erosion-map-fallback {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(94, 179, 216, .10), transparent 55%),
+        #24282c;
+}
+
+.erosion-map-fallback svg {
+    width: 100%;
+    height: 100%;
+    direction: ltr;
+}
+
+.erosion-svg-cell {
+    cursor: pointer;
+    transition: fill 240ms ease, fill-opacity 200ms ease;
+}
+.erosion-svg-cell:hover { stroke: #fff; stroke-width: 1.6; }
+.erosion-svg-outline-path {
+    fill: none;
+    stroke: #5eb3d8;
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+}
+.erosion-svg-vertex { fill: #5eb3d8; stroke: #fff; stroke-width: 1.5; }
+.erosion-svg-scale text { direction: ltr; }
+
+.erosion-map .leaflet-interactive {
+    transition: fill 240ms ease, fill-opacity 200ms ease;
+}
+
+.erosion-vertex-icon {
+    background: #5eb3d8;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, .45);
+    cursor: grab;
+}
+
+.erosion-map .leaflet-tooltip.erosion-map-tooltip {
+    max-width: 260px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(20, 21, 23, .95);
+    color: var(--text);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+    font-family: "vazir-regular", sans-serif;
+    font-size: .76rem;
+    line-height: 1.7;
+    white-space: pre-line;
+    direction: rtl;
+}
+
+.erosion-map .leaflet-tooltip.erosion-map-tooltip::before { border-top-color: rgba(20, 21, 23, .95); }
+
+.erosion-map-tools {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(20, 21, 23, .86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: .74rem;
+}
+
+.erosion-map-status {
+    max-width: 44ch;
+    color: var(--text-dim);
+    font-size: .72rem;
+    line-height: 1.6;
+}
+
+.erosion-map-legend {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 500;
+    width: min(390px, calc(100% - 76px));
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(20, 21, 23, .88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    direction: rtl;
+}
+
+.erosion-map-legend-bar {
+    height: 10px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .4);
+}
+
+.erosion-map-legend-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 5px;
+    color: var(--text-dim);
+    font-size: .66rem;
+}
+
+.erosion-map-legend-labels span { display: inline-flex; align-items: center; gap: 4px; }
+.erosion-map-legend-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+
+.erosion-map-legend-extra {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+    color: var(--text-dim);
+    font-size: .66rem;
+}
+
+.erosion-map-legend-extra span { display: inline-flex; align-items: center; gap: 5px; }
+
+.erosion-map-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 9px;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 255, 255, .3);
+}
+.erosion-map-swatch.is-pending { background: #3b3f45; }
+.erosion-map-swatch.is-problem {
+    background: repeating-linear-gradient(45deg, #2b2d31 0 3px, #d0a24c 3px 5px);
+    border-color: #d0a24c;
+}
+
+/* --------------------------------------------------------------- summary */
+.erosion-summary {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--erosion-radius);
+    background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+    box-shadow: var(--card-shadow);
+}
+
+.erosion-summary[hidden] { display: none; }
+.erosion-summary h2 { margin: 0; font-size: 1rem; }
+
+.erosion-summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+}
+
+.erosion-summary-card {
+    display: grid;
+    gap: 3px;
+    padding: 8px 10px;
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, .18);
+}
+
+.erosion-summary-label { color: var(--text-dim); font-size: .72rem; }
+.erosion-summary-value { font-size: 1rem; unicode-bidi: plaintext; }
+
+.erosion-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .78rem;
+}
+.erosion-summary-table th {
+    padding: 5px 6px;
+    color: var(--text-dim);
+    font-weight: normal;
+    text-align: start;
+    border-bottom: 1px solid var(--line-soft);
+}
+.erosion-summary-table td { padding: 5px 6px; border-bottom: 1px dashed var(--line-soft); }
+.erosion-summary-table td:first-child { display: flex; align-items: center; gap: 6px; }
+.erosion-summary-table td:not(:first-child) { text-align: end; direction: ltr; }
+
+.erosion-summary-notes { font-size: .78rem; color: var(--text-dim); }
+.erosion-summary-notes summary { cursor: pointer; }
+.erosion-summary-notes ul { margin: 6px 0 0; padding-inline-start: 18px; line-height: 1.9; }
+.erosion-summary-attribution li { color: var(--text-dim); }
+
+@media (max-width: 720px) {
+    .erosion-map-wrap { height: 52vh; min-height: 320px; }
+    .erosion-map-tools { inset-inline-end: 6px; max-width: calc(100% - 60px); }
+    .erosion-map-status { display: none; }
+    .erosion-map-legend { width: calc(100% - 20px); bottom: 6px; left: 6px; }
+    .erosion-parcel-grid { grid-template-columns: 1fr; }
+    .erosion-stage-chips { gap: 4px; }
+    .erosion-stage-chip { font-size: .66rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .erosion-progress.is-indeterminate .erosion-progress-fill { animation: none; width: 40%; }
+    .erosion-svg-cell,
+    .erosion-map .leaflet-interactive,
+    .erosion-progress-fill { transition: none; }
+}

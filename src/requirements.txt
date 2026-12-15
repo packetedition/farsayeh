@@ -27,3 +27,5 @@ threadpoolctl==3.8.0
 tzdata==2026.6
 urllib3==2.8.0
 windrose==2.0.0
+pyproj>=3.7
+rasterio>=1.4

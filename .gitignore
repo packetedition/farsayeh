@@ -9,3 +9,4 @@ build/
 skills-lock.json
 model_weights/model_bundle_with_wind.joblib
 src/settings.json
+src/cache/erosion/

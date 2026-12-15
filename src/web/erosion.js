@@ -684,6 +684,7 @@ function erApplyStatus(status) {
   }
 
   erValidateInputs(false);
+  document.dispatchEvent(new CustomEvent("erosion-status", { detail: status }));
 }
 
 function erRenderHealth(health) {
@@ -791,10 +792,27 @@ function erMetricRow(label, value) {
 
 function erOpenDrawer(cell) {
   const result = cell && cell.result;
-  if (!result || !result.ok) return;
+  if (!result) return;
   erCloseHelp();
   erLastFocus = document.activeElement;
   erEls.drawerBody.replaceChildren();
+
+  if (!result.ok) {
+    const section = erEl("section", "erosion-drawer-section");
+    section.appendChild(erEl("h3", "", "این مربع نتیجهٔ پیش‌بینی ندارد"));
+    section.appendChild(erEl("p", "erosion-drawer-muted", result.message_fa || "دادهٔ کافی برای این مربع به دست نیامد."));
+    if (result.warnings_fa && result.warnings_fa.length) {
+      const list = erEl("ul", "erosion-warnings");
+      for (const warning of result.warnings_fa) list.appendChild(erEl("li", "", warning));
+      section.appendChild(list);
+    }
+    erEls.drawerBody.appendChild(section);
+    if (cell.extra) cell.extra(erEls.drawerBody);
+    erEls.drawer.hidden = false;
+    erEls.scrim.hidden = false;
+    erEls.drawerClose.focus();
+    return;
+  }
 
   const classSection = erEl("section", "erosion-drawer-section");
   const classRow = erEl("div", "erosion-drawer-class");
@@ -848,13 +866,19 @@ function erOpenDrawer(cell) {
     const value = erLastInputs ? erLastInputs[feature.name] : undefined;
     if (value === undefined) continue;
     const row = erEl("tr");
-    row.appendChild(erEl("td", "", feature.label_fa));
+    const labelCell = erEl("td", "", feature.label_fa);
+    if (erHelpFeature(feature.name)) {
+      labelCell.appendChild(erInfoButton("feature", feature.name, feature.label_fa));
+    }
+    row.appendChild(labelCell);
     row.appendChild(erEl("td", "", `${erFormatNumber(value)} ${feature.unit}`));
     table.appendChild(row);
   }
   details.appendChild(table);
   echoSection.appendChild(details);
   erEls.drawerBody.appendChild(echoSection);
+
+  if (cell.extra) cell.extra(erEls.drawerBody);
 
   const footnoteSection = erEl("section", "erosion-drawer-section");
   footnoteSection.appendChild(erEl("p", "erosion-footnote", erSpec.footnote_fa));
@@ -1085,6 +1109,7 @@ function erBindEvents() {
 (async () => {
   try {
     erSpec = await py("erosion_get_spec");
+    erStatus = await py("erosion_get_status");
     erSettings = erSpec.settings || {};
     erHelp = await erLoadHelpPayload();
     if (erHelp) erBuildHelpUi();
@@ -1094,6 +1119,9 @@ function erBindEvents() {
     erBindEvents();
     erApplyStatus(erStatus || erSpec.status);
     erValidateInputs(false);
+    document.dispatchEvent(new CustomEvent("erosion-ready", {
+      detail: { spec: erSpec, status: erStatus, settings: erSettings },
+    }));
   } catch (error) {
     erSetStatusLine("راه‌اندازی تب فرسایش بادی ناموفق بود: " + error.message, "error");
   }

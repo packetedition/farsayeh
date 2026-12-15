@@ -6,6 +6,8 @@ manual form and the future map read exactly the same numbers.
 
 from __future__ import annotations
 
+from datetime import date
+
 MODEL_FILE_NAME = "model_bundle_with_wind.joblib"
 HF_REPO_URL = "https://huggingface.co/Javadrobatjazi/wind_erosion_beta"
 HF_FILE_PAGE_URL = (
@@ -16,6 +18,27 @@ HF_DOWNLOAD_URL = (
     "https://huggingface.co/Javadrobatjazi/wind_erosion_beta/"
     "resolve/main/model_bundle_with_wind.joblib"
 )
+
+# --- parcel grid limits ------------------------------------------------------
+# Soil inputs come from SoilGrids at 250 m, weather from ERA5 at ~25 km, and the
+# model was trained on ~5 km cell averages (0.05 deg). A square finer than 250 m
+# adds no soil information, and one climate value covers a whole small parcel,
+# so colour differences between small squares come almost only from soil.
+MIN_CELL_M = 250
+DEFAULT_CELL_M = 500
+MAX_CELLS = 2500
+SOILGRIDS_PIXEL_M = 250
+MODEL_CELL_DEG = 0.05
+ERA5_DEG = 0.25
+
+# Training region as (west, south, east, north) in decimal degrees.
+MODEL_REGION = (45.5, 30.5, 61.5, 36.0)
+
+# The bundle was trained on one calendar year; weather defaults to this year.
+MODEL_TRAIN_YEAR = 2019
+
+# Soft sanity box for user input: (lat_min, lat_max, lon_min, lon_max).
+SANITY_BBOX = (24.0, 41.0, 43.0, 64.0)
 
 # Feature order must match bundle["features"]; the model contract is positional.
 FEATURE_NAMES = [
@@ -233,4 +256,14 @@ def build_spec():
         "color_modes": [dict(mode) for mode in COLOR_MODES],
         "variants": [dict(variant) for variant in VARIANTS],
         "footnote_fa": FOOTNOTE_FA,
+        "analysis": {
+            "train_year": MODEL_TRAIN_YEAR,
+            "min_cell_m": MIN_CELL_M,
+            "default_cell_m": DEFAULT_CELL_M,
+            "max_cells": MAX_CELLS,
+            "size_options_m": [250, 500, 1000, 2000, 5000],
+            "first_year": 1940,
+            "last_year": date.today().year - 1,
+            "region": list(MODEL_REGION),
+        },
     }

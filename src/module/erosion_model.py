@@ -36,6 +36,8 @@ SETTINGS_DEFAULTS = {
     "color_mode": "expected",
     "auto_load_on_start": False,
     "strict_range": False,
+    "analysis_demo_mode": False,
+    "analysis_form": {},
 }
 
 METRIC_LABELS_FA = {
@@ -110,6 +112,9 @@ def get_settings():
         values["color_mode"] = "expected"
     values["auto_load_on_start"] = bool(values["auto_load_on_start"])
     values["strict_range"] = bool(values["strict_range"])
+    values["analysis_demo_mode"] = bool(values["analysis_demo_mode"])
+    if not isinstance(values.get("analysis_form"), dict):
+        values["analysis_form"] = {}
     if not values["last_model_path"] and DEFAULT_MODEL_PATH.is_file():
         values["last_model_path"] = str(DEFAULT_MODEL_PATH)
     return values
@@ -146,6 +151,11 @@ def update_settings(changes):
         values["auto_load_on_start"] = _as_bool(changes["auto_load_on_start"])
     if "strict_range" in changes:
         values["strict_range"] = _as_bool(changes["strict_range"])
+    if "analysis_demo_mode" in changes:
+        values["analysis_demo_mode"] = _as_bool(changes["analysis_demo_mode"])
+    if "analysis_form" in changes:
+        form = changes["analysis_form"]
+        values["analysis_form"] = dict(form) if isinstance(form, dict) else {}
 
     _save_settings(values)
     return {"ok": True, "settings": values}
