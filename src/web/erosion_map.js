@@ -781,18 +781,12 @@ function erMapBuildSelectors() {
 function erMapUpdateYearNote() {
   const analysis = erMapState.analysis || {};
   const trainYear = Number(analysis.train_year);
-  const year = Number(erMapEls.year.value);
-  if (!Number.isFinite(trainYear) || !Number.isFinite(year)) {
+  if (!Number.isFinite(trainYear)) {
     erMapEls.yearNote.textContent = "";
     return;
   }
-  if (year === trainYear) {
-    erMapEls.yearNote.textContent = `سال آموزش مدل: ${trainYear}.`;
-    erMapEls.yearNote.dataset.kind = "ok";
-  } else {
-    erMapEls.yearNote.textContent = `مدل فقط با سال ${trainYear} آموزش دیده است؛ سال ${year} برون‌یابی زمانی است و نتیجه را با احتیاط تفسیر کنید.`;
-    erMapEls.yearNote.dataset.kind = "warn";
-  }
+  erMapEls.yearNote.textContent = `سال آموزش مدل: ${trainYear}.`;
+  erMapEls.yearNote.dataset.kind = "ok";
 }
 
 function erMapRequest() {
@@ -1564,6 +1558,16 @@ function erMapClearVertices() {
   erMapSaveForm();
 }
 
+function erMapBuildSettingHelp() {
+  if (typeof erAnalysisHelp !== "function" || typeof erInfoButton !== "function") return;
+  for (const slot of document.querySelectorAll("[data-analysis-help]")) {
+    const key = slot.dataset.analysisHelp;
+    const item = erAnalysisHelp(key);
+    if (!item) continue;
+    slot.replaceWith(erInfoButton("analysis", key, item.title_fa || ""));
+  }
+}
+
 // ------------------------------------------------------------------ subtabs
 function erMapShowSub(name) {
   const analysis = name === "analysis";
@@ -1701,6 +1705,7 @@ function erMapSetup(detail) {
   erMapBuildSelectors();
   erMapRestoreForm();
   erMapBuildLegend();
+  erMapBuildSettingHelp();
   erMapBindEvents();
   erMapUpdateYearNote();
   if (detail.status && detail.status.ready) {

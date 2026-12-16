@@ -324,9 +324,6 @@
 
                             <p class="erosion-status-line" id="erosion-status-line" role="status" aria-live="polite"></p>
                             <div class="erosion-health" id="erosion-health" hidden></div>
-                            <p class="erosion-security">
-                                فایل با joblib (pickle) بارگذاری می‌شود؛ فقط فایلی را لود کنید که از مخزن خودتان دانلود شده باشد.
-                            </p>
                         </div>
                     </details>
 
@@ -375,12 +372,16 @@
                                     <div class="erosion-field erosion-parcel-wide">
                                         <div class="erosion-field-label">
                                             <span>حالت زمین</span>
+                                            <span data-analysis-help="land_mode"></span>
                                             <span class="erosion-modes" role="group" aria-label="حالت ورود زمین">
                                                 <button type="button" id="erosion-mode-rect" class="is-active">دو نقطه (مستطیل)</button>
                                                 <button type="button" id="erosion-mode-poly">چندضلعی</button>
                                             </span>
                                         </div>
-                                        <label class="erosion-field-label" for="erosion-vertices">مختصات رأس‌ها، هر خط «عرض، طول»</label>
+                                        <div class="erosion-field-label">
+                                            <label for="erosion-vertices">مختصات رأس‌ها، هر خط «عرض، طول»</label>
+                                            <span data-analysis-help="vertices"></span>
+                                        </div>
                                         <textarea id="erosion-vertices" rows="5" dir="ltr" spellcheck="false"
                                                   placeholder="33.30, 51.90&#10;33.42, 52.04"></textarea>
                                         <p class="erosion-input-feedback" id="erosion-vertex-feedback" role="status" aria-live="polite"></p>
@@ -393,24 +394,44 @@
                                         <p class="erosion-parcel-info" id="erosion-parcel-info"></p>
                                     </div>
 
-                                    <label class="erosion-field" for="erosion-size-select">اندازهٔ مربع
+                                    <div class="erosion-field">
+                                        <div class="erosion-field-label">
+                                            <label for="erosion-size-select">اندازهٔ مربع</label>
+                                            <span data-analysis-help="cell_size"></span>
+                                        </div>
                                         <select id="erosion-size-select"></select>
-                                    </label>
-                                    <label class="erosion-field" for="erosion-custom-size" id="erosion-custom-size-field" hidden>اندازهٔ دلخواه (متر)
+                                    </div>
+                                    <div class="erosion-field" id="erosion-custom-size-field" hidden>
+                                        <div class="erosion-field-label">
+                                            <label for="erosion-custom-size">اندازهٔ دلخواه (متر)</label>
+                                            <span data-analysis-help="custom_size"></span>
+                                        </div>
                                         <input type="text" id="erosion-custom-size" inputmode="decimal" dir="ltr" placeholder="500">
-                                    </label>
-                                    <label class="erosion-field" for="erosion-n-parts" id="erosion-n-parts-field" hidden>تعداد قطعه
+                                    </div>
+                                    <div class="erosion-field" id="erosion-n-parts-field" hidden>
+                                        <div class="erosion-field-label">
+                                            <label for="erosion-n-parts">تعداد قطعه</label>
+                                            <span data-analysis-help="n_parts"></span>
+                                        </div>
                                         <input type="text" id="erosion-n-parts" inputmode="decimal" dir="ltr" placeholder="12">
-                                    </label>
-                                    <label class="erosion-field" for="erosion-year">سال دادهٔ اقلیم
+                                    </div>
+                                    <div class="erosion-field">
+                                        <div class="erosion-field-label">
+                                            <label for="erosion-year">سال دادهٔ اقلیم</label>
+                                            <span data-analysis-help="year"></span>
+                                        </div>
                                         <select id="erosion-year"></select>
-                                    </label>
-                                    <label class="erosion-field" for="erosion-inclusion">قاعدهٔ شمول مربع
+                                    </div>
+                                    <div class="erosion-field">
+                                        <div class="erosion-field-label">
+                                            <label for="erosion-inclusion">قاعدهٔ شمول مربع</label>
+                                            <span data-analysis-help="inclusion"></span>
+                                        </div>
                                         <select id="erosion-inclusion">
                                             <option value="center">مرکز مربع داخل زمین</option>
                                             <option value="coverage">پوشش حداقل ۵۰٪</option>
                                         </select>
-                                    </label>
+                                    </div>
                                     <p class="erosion-size-line" id="erosion-size-line"></p>
                                     <p class="erosion-year-note" id="erosion-year-note"></p>
                                 </div>
@@ -449,9 +470,10 @@
                                      aria-label="نمای سادهٔ زمین و مربع‌ها"></svg>
                             </div>
                             <div class="erosion-map-tools">
-                                <label class="erosion-check">
-                                    <input type="checkbox" id="erosion-basemap-toggle" checked> نقشهٔ زمینه
-                                </label>
+                                <span class="erosion-check"><input type="checkbox" id="erosion-basemap-toggle" checked>
+                                    <label for="erosion-basemap-toggle">نقشهٔ زمینه</label>
+                                </span>
+                                <span data-analysis-help="basemap"></span>
                                 <span class="erosion-map-status" id="erosion-map-status">برای شروع، زمین را تعریف کنید.</span>
                             </div>
                             <div class="erosion-map-legend" id="erosion-map-legend"></div>

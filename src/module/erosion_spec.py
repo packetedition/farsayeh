@@ -183,14 +183,6 @@ VARIANTS = [
     {"id": "raw", "label_fa": "خام (Random Forest)"},
 ]
 
-FOOTNOTE_FA = (
-    "این نتیجه یک تخمین است که خروجی RWEQ را تقلید می‌کند "
-    "(GloWE-8D، سال 2019) و اندازه‌گیری میدانی نیست. "
-    "فقط داخل محدودهٔ آموزش (ایران مرکزی و شرقی) و بازهٔ مقادیر آموزش معتبر است. "
-    "نام کلاس‌ها و آستانه‌ها برچسب‌گذاری خود من است و سند رسمی نیست."
-)
-
-
 def _clamp(value, low=0.0, high=1.0):
     """Clamp a number into [low, high]."""
     return max(low, min(high, float(value)))
@@ -255,7 +247,6 @@ def build_spec():
         "class_colors": class_colors(),
         "color_modes": [dict(mode) for mode in COLOR_MODES],
         "variants": [dict(variant) for variant in VARIANTS],
-        "footnote_fa": FOOTNOTE_FA,
         "analysis": {
             "train_year": MODEL_TRAIN_YEAR,
             "min_cell_m": MIN_CELL_M,

@@ -36,7 +36,24 @@ jobs:
       - name: Build
         working-directory: src
         run: |
-          pyinstaller --clean --noconfirm --onedir --collect-submodules module "--add-data=web;web" main.py
+          pyinstaller --clean --noconfirm --onedir `
+            --additional-hooks-dir=hooks `
+            --collect-submodules module `
+            --collect-all rasterio `
+            --collect-all pyproj `
+            --collect-all sklearn `
+            --collect-all joblib `
+            "--add-data=web;web" main.py
+
+      - name: Verify model weights are excluded
+        shell: pwsh
+        run: |
+          $weights = Get-ChildItem -Path src/dist/main -Recurse -File -Filter *.joblib
+          if ($weights) {
+            Write-Host "::error::Model weights must not be included in build artifacts"
+            $weights | ForEach-Object { Write-Host $_.FullName }
+            exit 1
+          }
 
       - name: Package
         shell: pwsh

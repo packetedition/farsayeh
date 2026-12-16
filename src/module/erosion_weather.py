@@ -232,7 +232,7 @@ def _interpolate(lat, lon, node_features):
 
 # --------------------------------------------------------------------- years
 def validate_year(year=None, today=None):
-    """Accept only a complete past year and note temporal extrapolation."""
+    """Accept only a complete past year."""
     current = today or date.today()
     if year in (None, ""):
         year = spec.MODEL_TRAIN_YEAR
@@ -258,13 +258,7 @@ def validate_year(year=None, today=None):
                 "بعد از ۱۰ ژانویه دوباره تلاش کنید."
             ),
         }
-    warnings = []
-    if year != spec.MODEL_TRAIN_YEAR:
-        warnings.append(
-            f"مدل فقط با سال {spec.MODEL_TRAIN_YEAR} آموزش دیده است؛ سال {year} "
-            "برون‌یابی زمانی است و نتیجه را با احتیاط تفسیر کنید."
-        )
-    return {"ok": True, "year": year, "warnings_fa": warnings}
+    return {"ok": True, "year": year, "warnings_fa": []}
 
 
 # ------------------------------------------------------------- hourly series

@@ -171,6 +171,12 @@ function erHelpGroup(groupId) {
   return erHelp && erHelp.groups ? erHelp.groups[groupId] || null : null;
 }
 
+function erAnalysisHelp(key) {
+  return erHelp && erHelp.analysis_settings
+    ? erHelp.analysis_settings[key] || null
+    : null;
+}
+
 function erAddHelpBlock(parent, title, text) {
   if (!text) return;
   const section = erEl("section", "erosion-pop-section");
@@ -277,7 +283,9 @@ function erInfoButton(kind, id, labelFa) {
   button.setAttribute("aria-label", `راهنمای ${labelFa}`);
   button.dataset.helpKind = kind;
   button.dataset.helpId = id;
-  const item = kind === "feature" ? erHelpFeature(id) : erHelpGroup(id);
+  const item = kind === "feature" ? erHelpFeature(id)
+    : kind === "analysis" ? erAnalysisHelp(id)
+      : erHelpGroup(id);
   const short = item && item.short_fa ? item.short_fa : "";
   button.addEventListener("mouseenter", () => erShowTip(button, short));
   button.addEventListener("focus", () => erShowTip(button, short));
@@ -287,7 +295,9 @@ function erInfoButton(kind, id, labelFa) {
     erHideTip();
     erOpenHelp(button, kind === "feature"
       ? (body) => erRenderFeatureHelp(body, id)
-      : (body) => erRenderGroupHelp(body, id));
+      : kind === "analysis"
+        ? (body) => erRenderAnalysisHelp(body, id)
+        : (body) => erRenderGroupHelp(body, id));
   });
   return button;
 }
@@ -332,6 +342,16 @@ function erRenderGroupHelp(body, groupId) {
   erAddHelpBlock(body, "جایگاه در مدل", group.model_note_fa);
   erAddHelpBlock(body, "نکته", group.tip_fa);
   return group.title_fa || groupId;
+}
+
+function erRenderAnalysisHelp(body, key) {
+  const item = erAnalysisHelp(key);
+  if (!item) return "";
+  erAddHelpBlock(body, "این تنظیم چیست؟", item.meaning_fa);
+  erAddHelpBlock(body, "واحد و مقدارها", item.values_fa);
+  erAddHelpBlock(body, "چه اثری دارد؟", item.effect_fa);
+  erAddHelpBlock(body, "نکته", item.note_fa);
+  return item.title_fa || key;
 }
 
 function erRenderUnitsHelp(body) {
@@ -879,10 +899,6 @@ function erOpenDrawer(cell) {
   erEls.drawerBody.appendChild(echoSection);
 
   if (cell.extra) cell.extra(erEls.drawerBody);
-
-  const footnoteSection = erEl("section", "erosion-drawer-section");
-  footnoteSection.appendChild(erEl("p", "erosion-footnote", erSpec.footnote_fa));
-  erEls.drawerBody.appendChild(footnoteSection);
 
   erEls.drawer.hidden = false;
   erEls.scrim.hidden = false;

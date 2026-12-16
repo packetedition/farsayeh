@@ -36,7 +36,22 @@ jobs:
       - name: Build
         working-directory: src
         run: |
-          pyinstaller --clean --noconfirm --onedir --collect-submodules module "--add-data=web:web" main.py
+          pyinstaller --clean --noconfirm --onedir \
+            --additional-hooks-dir=hooks \
+            --collect-submodules module \
+            --collect-all rasterio \
+            --collect-all pyproj \
+            --collect-all sklearn \
+            --collect-all joblib \
+            "--add-data=web:web" main.py
+
+      - name: Verify model weights are excluded
+        run: |
+          if find src/dist/main -type f -name '*.joblib' | grep -q .; then
+            echo "::error::Model weights must not be included in build artifacts"
+            find src/dist/main -type f -name '*.joblib'
+            exit 1
+          fi
 
       - name: Package
         run: zip -r pybridge-linux.zip src/dist/main

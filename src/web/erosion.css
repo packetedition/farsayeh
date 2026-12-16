@@ -255,17 +255,6 @@
 .erosion-status-line[data-kind="warn"] { color: var(--erosion-warn); }
 .erosion-status-line[data-kind="error"] { color: var(--erosion-error); }
 
-.erosion-security {
-    margin: 0;
-    padding: 8px 10px;
-    border: 1px solid rgba(240, 195, 109, .32);
-    border-radius: 10px;
-    background: rgba(240, 195, 109, .08);
-    color: #e8cc92;
-    font-size: .76rem;
-    line-height: 1.8;
-}
-
 /* ------------------------------------------------------------- health panel */
 .erosion-health {
     max-height: 300px;
